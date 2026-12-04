@@ -175,7 +175,7 @@ function extractPreviewMarkup(html) {
 
 function toAbsoluteAssetUrl(value, serviceBaseUrl) {
   const raw = String(value || "").trim();
-  if (!raw || /^(?:[a-z]+:|\/\/|data:|blob:|#)/i.test(raw)) {
+  if (!raw || /^(?:[a-z]+:|#)/i.test(raw)) {
     return raw;
   }
 
@@ -312,7 +312,6 @@ async function buildPdfHtml(payload, serviceBaseUrl) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <base href="${serviceBaseUrl}/">
   <title>${title}</title>
   <style>${stylesCss}</style>
   <style>
@@ -332,6 +331,17 @@ async function buildPdfHtml(payload, serviceBaseUrl) {
       border-radius: 0;
       min-height: auto;
     }
+
+    .pdf-section-guide {
+      margin: 8pt 0; padding: 6pt 0;
+      border-block: 1px solid #bdcec4;
+      font: 9pt/1.55 Arial, sans-serif;
+      break-inside: avoid;
+    }
+    .pdf-section-guide strong, .pdf-section-guide a {
+      display: inline-block; margin-right: 10pt;
+    }
+    .pdf-section-guide a { color: #24594e; }
   </style>
 </head>
 <body>
@@ -340,6 +350,32 @@ async function buildPdfHtml(payload, serviceBaseUrl) {
   </main>
 </body>
 </html>`;
+}
+
+// Runs in the print document, after the builder has applied its heading labels.
+function addPdfSectionGuide() {
+  const sections = [
+    ["required-training", "Required Training Topics"],
+    ["job-training", "Job Specific Training Items", "Job-Specific A La Carte Modules"],
+    ["emergency", "Emergency Information"],
+    ["documents", "Required Documents"],
+    ["review", "Documentation and Review"]
+  ];
+  const headings = [...document.querySelectorAll(".preview > section > h2")];
+  const guide = document.createElement("nav");
+  guide.className = "pdf-section-guide";
+  guide.setAttribute("aria-label", "Section guide");
+  guide.appendChild(document.createElement("strong")).textContent = "Section guide";
+  for (const [id, label, alias] of sections) {
+    const heading = headings.find(h => [label, alias].includes(h.textContent.trim()));
+    if (!heading) continue;
+    heading.id = "jsto-" + id;
+    const link = document.createElement("a");
+    link.href = "#" + heading.id;
+    link.textContent = label;
+    guide.append(link);
+  }
+  if (guide.querySelector("a")) document.querySelector(".preview-header")?.after(guide);
 }
 
 async function renderLibraryPdf(payload, serviceBaseUrl) {
@@ -384,9 +420,13 @@ async function renderLibraryPdf(payload, serviceBaseUrl) {
       await wait(250);
     });
 
+    await page.evaluate(addPdfSectionGuide);
     return await page.pdf({
       format: "Letter",
       printBackground: true,
+      displayHeaderFooter: true,
+      headerTemplate: "<span></span>",
+      footerTemplate: '<div style="width:100%;padding:0 .4in;text-align:right;font:8pt Arial,sans-serif;color:#52645c">Page <span class="pageNumber"></span> of <span class="totalPages"></span></div>',
       margin: {
         top: "0.4in",
         right: "0.4in",

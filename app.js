@@ -485,7 +485,7 @@ function normalizeLoadedState(rawState) {
       ...(parsed.bioSurvey || {})
     },
     moduleReferences: Array.isArray(parsed.moduleReferences) ? parsed.moduleReferences : [],
-    selectedModules: parsedSelectedModules.filter((module) => module?.id !== "local-4")
+    selectedModules: parsedSelectedModules
   };
 }
 
@@ -991,7 +991,7 @@ function renderUploadedAsset(file, fallbackLabel, fallbackAlt) {
       <div class="uploaded-asset uploaded-asset-pdf">
         <p class="uploaded-asset-name">${safeName}</p>
         <div class="uploaded-asset-pdf-pages" data-pdf-src="${safeHref}" data-pdf-name="${safeName}">
-          <div class="uploaded-asset-pdf-loading">Preparing PDF preview...</div>
+          <div class="uploaded-asset-pdf-loading">Attachment not yet verified for print. Preparing PDF preview...</div>
         </div>
       </div>
     `;
@@ -1069,7 +1069,7 @@ function renderGvoRiskPreview() {
 }
 
 async function renderEmbeddedPdfPages(rootElement = preview) {
-  if (!window.pdfjsLib || !rootElement) {
+  if (!rootElement) {
     return;
   }
 
@@ -1085,22 +1085,26 @@ async function renderEmbeddedPdfPages(rootElement = preview) {
 }
 
 async function renderPdfPagesIntoContainer(container, pdfSrc) {
-  if (!window.pdfjsLib || !container || !pdfSrc) {
+  if (!container || !pdfSrc) {
     return;
   }
 
   container.dataset.rendered = "pending";
 
   try {
-    let pages = renderedPdfPageCache.get(pdfSrc);
-    if (!pages) {
-      pages = await renderPdfDataUrlToImages(pdfSrc);
-      renderedPdfPageCache.set(pdfSrc, pages);
+    if (!renderedPdfPageCache.has(pdfSrc)) {
+      const result = renderPdfDataUrlToImages(pdfSrc).catch(error => {
+        renderedPdfPageCache.delete(pdfSrc);
+        throw error;
+      });
+      renderedPdfPageCache.set(pdfSrc, result);
     }
+    const pages = await renderedPdfPageCache.get(pdfSrc);
 
     if (!container.isConnected) {
       return;
     }
+    if (!pages.length) throw new Error("No verified printable pages.");
 
     const pdfName = container.dataset.pdfName || "PDF attachment";
     container.innerHTML = pages.map((pageSrc, index) => `
@@ -1118,18 +1122,39 @@ async function renderPdfPagesIntoContainer(container, pdfSrc) {
     console.warn("Unable to render embedded PDF pages.", error);
     if (container.isConnected) {
       container.dataset.rendered = "error";
-      container.innerHTML = '<div class="uploaded-asset-pdf-loading">Unable to render this PDF inline.</div>';
+      const name = escapeHtml(container.dataset.pdfName || "PDF attachment");
+      container.innerHTML = `<p role="status"><strong>Unresolved attachment: ${name}</strong><br>
+        Its contents could not be verified for print and are not shown.
+        Provide a verified printable PDF. The original file remains in the editable JSTO.</p>`;
     }
   }
 }
 
 async function renderPdfDataUrlToImages(pdfSrc) {
   const bytes = dataUrlToUint8Array(pdfSrc);
-  const pdfDocument = await window.pdfjsLib.getDocument({ data: bytes }).promise;
+  if (!window.pdfjsLib) throw new Error("PDF renderer unavailable.");
+  const pdfDocument = await window.pdfjsLib.getDocument({ data: bytes, isEvalSupported: false }).promise;
+  try {
+    // Canvas rendering does not include the XML form layer, even with XFA enabled.
+    const { info } = await pdfDocument.getMetadata();
+    if (info.IsXFAPresent) return [];
+    return await renderPrintablePdfPages(pdfDocument);
+  } finally {
+    await pdfDocument.destroy();
+  }
+}
+
+async function renderPrintablePdfPages(pdfDocument) {
   const pages = [];
 
   for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber += 1) {
     const page = await pdfDocument.getPage(pageNumber);
+    // A re-saved PDF can contain Adobe's notice even after the XFA metadata is gone.
+    const { items } = await page.getTextContent();
+    const text = items.map(item => item.str || "").join("").replace(/\s+/g, "").toLowerCase();
+    if (text.includes("pleasewait") && text.includes("yourpdfviewermaynotbeabletodisplaythistypeofdocument")) {
+      return [];
+    }
     const viewport = page.getViewport({ scale: 1.7 });
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d", { alpha: false });
