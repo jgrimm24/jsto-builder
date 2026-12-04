@@ -1086,7 +1086,39 @@ body.modal-open {
   }
 }
 
+/* Shared training-document styles for the preview and PDF. */
+.preview { color: #24332d; font-family: Arial, sans-serif; line-height: 1.48; }
+.preview-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 2px solid #276b5c; padding-bottom: 14px; margin-bottom: 18px; }
+.preview-header h1, .preview h2, .preview h3, .preview h4 { font-family: Georgia, serif; letter-spacing: 0; }
+.preview-header h1 { max-width: none; font-size: 26px; line-height: 1.1; }
+.preview > section { margin: 20px 0; }
+.preview h2 { font-size: 18px; color: #183e34; border-bottom: 1px solid #bdcec4; padding-bottom: 6px; margin: 0 0 9px; }
+.preview h3 { font-size: 15px; color: #203d34; }
+.preview p, .preview li { line-height: 1.5; }
+.preview-grid { gap: 5px 20px; border-bottom: 1px solid #d1ded5; padding-bottom: 10px; }
+.preview-grid p { margin: 3px 0; }
+.pill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; margin: 8px 0 15px; }
+.pill { display: block; border-bottom: 1px solid #dce5df; padding: 5px 0; line-height: 1.35; }
+.preview .pill-grid:has(.secondary) + ul { list-style: none; padding: 0; }
+.preview .pill-grid:has(.secondary) + ul > li { border-top: 1px solid #c5d1ca; padding: 8px 0; }
+.preview .pill-grid:has(.secondary) + ul > li > strong:first-child { display: block; font-size: 1.08em; color: #183e34; }
+.preview .unsafe-tag-gallery { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+.preview .unsafe-tag-gallery img { width: min(20%, 130px); height: auto; }
+.preview .annual-review-table { width: 100%; border-collapse: collapse; font-size: .9em; }
+.preview .annual-review-table :is(th, td) { text-align: left; border: 1px solid #aabbb1; padding: 7px; }
+.preview .annual-review-table td { height: 24px; }
 @media print {
+  html { background: white; }
+  .preview .pill-grid + ul > li, .preview-upload-wrap, .ergonomics-image-block, .annual-review-table-wrap { break-inside: avoid; }
+  .preview [class$="files-preview"] > strong { display: block; break-after: avoid; }
+  .preview .mishap-reporting-files-preview .uploaded-asset-pdf-page-image { max-height: 8in; }
+  .preview { font-size: 10pt; }
+  .preview-header h1 { font-size: 23pt; }
+  .preview h2 { font-size: 15pt; }
+  .preview h3 { font-size: 12pt; }
+  .preview .preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pill-grid { display: grid; }
+  .pill { break-inside: avoid; }
   .preview > section,
   .preview-section,
   .preview li,
@@ -1159,7 +1191,7 @@ body.modal-open {
   }
 
   .saferep-app-graphic img {
-    max-height: 8.6in;
+    max-height: 7in;
     object-fit: contain;
   }
 
