@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "unit": "455TH EMXS",
+    "workCenter": "AGE/TRANSIENT ALERT",
+    "officeSymbol": "MXMG",
+    "supervisor": "",
+    "reviewer": "",
+    "reviewDate": "2026-12-30",
+    "effectiveDate": "2026-12-30",
+    "description": "Providing temporary guidance and services for transient aircraft to include, follow me services, parking, and servicing/crash recovery assistance under CC's discretion. Additionally, AGE shop workload will include maintenance, delivery, and operation of equipment. To include both shops, retain responsibility with the handling/disposal of hazardous material/waste.",
+    "references": "All maintenance and servicing operations will be completed in accordance with applicable technical orders. Additionally, all occupational tasks will be completed in compliance of DAFMAN 91-203, DAFMAN 11-218, DAFI 21-101, DAFMAN 11-101",
+    "jhaNotes": "Workers will come into contact with work area hazards that will jeopardize hearing and overall safety. Workers must utilize proper PPE and proper work area procedures outlined by safety instructions.  ",
+    "emergencyNumbers": "BDOC: 972-52-285-4238\n\nHOST NATION: 9110",
+    "medicalFacility": "EMDS TENT: Vulture Village follow ER sign",
+    "evacuationRoute": "See squadron guidance",
+    "shelterInPlace": "Locate shelters near points common points. Ex: Work, gym, DFAC, living quarters, etc. ",
+    "activeShooterMethods": "Run, hide, fight; follow lock down procedures. Wait for all clear from Signal.",
+    "adverseWeatherShelter": "Advise warnings from Signal, shelter in place locations, and local direction. \n",
+    "fireEquipmentNotes": "",
+    "safetyBoardLocation": "DAFVA flyer posted in every office",
+    "trafficSafetyNotes": "",
+    "trafficContacts": "",
+    "annualReviewLog": "",
+    "documentNotes": "",
+    "exportBasename": "",
+    "uploadedBy": "Terrazas/Davis",
+    "uploadedById": "terrazas davis",
+    "dafvaPostingLocation": "",
+    "phone": ""
+  },
+  "unitImage": {
+    "name": "",
+    "dataUrl": ""
+  },
+  "dafsmsImage": {
+    "name": "",
+    "dataUrl": ""
+  },
+  "evacuationImage": {
+    "name": "",
+    "dataUrl": ""
+  },
+  "emergencyEquipmentFiles": [],
+  "mishapReportingFiles": [],
+  "gvoRiskFiles": [],
+  "form1118Files": [],
+  "jhaFiles": [],
+  "bioSurvey": {
+    "name": "",
+    "dataUrl": "",
+    "type": ""
+  },
+  "moduleReferences": [
+    {
+      "code": "14.1.2.1",
+      "title": "Workplace Hazards"
+    },
+    {
+      "code": "14.1.2.2",
+      "title": "Personal Protective Equipment"
+    },
+    {
+      "code": "14.1.2.3",
+      "title": "Emergency Action and Fire Prevention"
+    },
+    {
+      "code": "14.1.2.4",
+      "title": "Reporting Unsafe Equipment, Conditions, or Procedures"
+    },
+    {
+      "code": "14.1.2.5",
+      "title": "Mishap, Occupational Injury, and Illness Reporting"
+    },
+    {
+      "code": "14.1.2.6",
+      "title": "CA-10 and LS-201"
+    },
+    {
+      "code": "14.1.2.7",
+      "title": "DAF Traffic Safety Program"
+    },
+    {
+      "code": "14.1.2.8",
+      "title": "DAFVA 91-209 Location and Content"
+    },
+    {
+      "code": "14.1.2.9",
+      "title": "DAFSMS Responsibilities"
+    }
+  ],
+  "selectedModules": [],
+  "savedLibraryPdf": "JSTO-Library/455th-emxs-age-transient-alert-mxmg.pdf",
+  "savedAt": "2026-12-30T16:10:57.681Z",
+  "libraryMeta": {
+    "uploadedBy": "Terrazas/Davis",
+    "uploadedById": "terrazas davis",
+    "savedLibraryPdf": "JSTO-Library/455th-emxs-age-transient-alert-mxmg.pdf",
+    "savedAt": "2026-12-30T16:10:57.681Z"
+  }
+}
