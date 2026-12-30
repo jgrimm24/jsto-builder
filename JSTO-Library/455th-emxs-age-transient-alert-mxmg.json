@@ -8,7 +8,7 @@
     "reviewDate": "2026-12-30",
     "effectiveDate": "2026-12-30",
     "description": "Providing temporary guidance and services for transient aircraft to include, follow me services, parking, and servicing/crash recovery assistance under CC's discretion. Additionally, AGE shop workload will include maintenance, delivery, and operation of equipment. To include both shops, retain responsibility with the handling/disposal of hazardous material/waste.",
-    "references": "All maintenance and servicing operations will be completed in accordance with applicable technical orders. Additionally, all occupational tasks will be completed in compliance of DAFMAN 91-203, DAFMAN 11-218, DAFI 21-101, DAFMAN 11-101",
+    "references": "All maintenance and servicing operations will be completed in accordance with applicable technical orders. Additionally, all occupational tasks will be completed in compliance of DAFMAN 91-203 - Air Force Occupational Safety, Fire and Health Standards, DAFMAN 91-203 DAFMAN 11-218, DAFI 21-101, DAFMAN 11-101",
     "jhaNotes": "Workers will come into contact with work area hazards that will jeopardize hearing and overall safety. Workers must utilize proper PPE and proper work area procedures outlined by safety instructions.  ",
     "emergencyNumbers": "BDOC: 972-52-285-4238\n\nHOST NATION: 9110",
     "medicalFacility": "EMDS TENT: Vulture Village follow ER sign",
@@ -89,12 +89,13 @@
     }
   ],
   "selectedModules": [],
+  "savedAt": "2026-12-30T16:35:53.206Z",
+  "storageMode": "text-only-browser-draft",
   "savedLibraryPdf": "JSTO-Library/455th-emxs-age-transient-alert-mxmg.pdf",
-  "savedAt": "2026-12-30T16:10:57.681Z",
   "libraryMeta": {
     "uploadedBy": "Terrazas/Davis",
     "uploadedById": "terrazas davis",
     "savedLibraryPdf": "JSTO-Library/455th-emxs-age-transient-alert-mxmg.pdf",
-    "savedAt": "2026-12-30T16:10:57.681Z"
+    "savedAt": "2026-12-30T16:35:53.206Z"
   }
 }
