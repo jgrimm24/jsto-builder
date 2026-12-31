@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "unit": "455 EMDS",
+    "workCenter": "MEDICAL SQUADRON",
+    "officeSymbol": "EMDS (LOCATED IN VULTURE VILLAGE)",
+    "supervisor": "NYA S MCGEE, SSGT, RRT",
+    "reviewer": "SSGT NYA S MCGEE",
+    "reviewDate": "2026-12-31",
+    "effectiveDate": "2026-12-31",
+    "description": "The Expeditionary Medical Support (EMEDS) work center provides medical support and patient care capabilities in an expeditionary environment. The work center supports deployed medical operations through the delivery of essential healthcare services, medical readiness, and patient management.\n\nPersonnel assigned to the EMEDS work center perform duties in a dynamic operational environment that may involve patient care, medical operation, administrative responsibilities, and coordination with other medical and support personnel",
+    "references": "DAFI 91-202 - The Department of the Air Force (DAF) Mishap Prevention Program para. 2.2 and 8.5",
+    "jhaNotes": "",
+    "emergencyNumbers": "J/BDOC +972522854238",
+    "medicalFacility": "On-call Provider for after-hours/emergent care response: 24/7\nUrgent Care/Sick Call: Mon-Fri 0700-1800/ Sat-Sun 0700-1200\nPhysical Therapy: Mon- Friday 0900-1600\nMental Health Clinic: Mon-Thurs 0900-1600 (after hours: 948-229-3367_\nDental: 0900-1500\nEmergency Medical Response: 24/7 \nMedical Evacuation Coordination: 24/7\nPharmacy Services 0700-1800\nPublic Health/ Bioenvironmental services\nMedical Logistics\nAdmin",
+    "evacuationRoute": "",
+    "shelterInPlace": "",
+    "activeShooterMethods": "",
+    "adverseWeatherShelter": "",
+    "fireEquipmentNotes": "",
+    "safetyBoardLocation": "",
+    "trafficSafetyNotes": "",
+    "trafficContacts": "",
+    "annualReviewLog": "",
+    "documentNotes": "",
+    "exportBasename": "JTSO 455 EMDS",
+    "uploadedBy": "JTSO",
+    "uploadedById": "jtso",
+    "dafvaPostingLocation": "",
+    "phone": "704-759-4047"
+  },
+  "unitImage": {
+    "name": "",
+    "dataUrl": ""
+  },
+  "dafsmsImage": {
+    "name": "",
+    "dataUrl": ""
+  },
+  "evacuationImage": {
+    "name": "",
+    "dataUrl": ""
+  },
+  "emergencyEquipmentFiles": [],
+  "mishapReportingFiles": [],
+  "gvoRiskFiles": [],
+  "form1118Files": [],
+  "jhaFiles": [],
+  "bioSurvey": {
+    "name": "",
+    "dataUrl": "",
+    "type": ""
+  },
+  "moduleReferences": [
+    {
+      "code": "14.1.2.1",
+      "title": "Workplace Hazards"
+    },
+    {
+      "code": "14.1.2.2",
+      "title": "Personal Protective Equipment"
+    },
+    {
+      "code": "14.1.2.3",
+      "title": "Emergency Action and Fire Prevention"
+    },
+    {
+      "code": "14.1.2.4",
+      "title": "Reporting Unsafe Equipment, Conditions, or Procedures"
+    },
+    {
+      "code": "14.1.2.5",
+      "title": "Mishap, Occupational Injury, and Illness Reporting"
+    },
+    {
+      "code": "14.1.2.6",
+      "title": "CA-10 and LS-201"
+    },
+    {
+      "code": "14.1.2.7",
+      "title": "DAF Traffic Safety Program"
+    },
+    {
+      "code": "14.1.2.8",
+      "title": "DAFVA 91-209 Location and Content"
+    },
+    {
+      "code": "14.1.2.9",
+      "title": "DAFSMS Responsibilities"
+    }
+  ],
+  "selectedModules": [],
+  "savedLibraryPdf": "JSTO-Library/jtso-455-emds.pdf",
+  "savedAt": "2026-12-31T09:16:04.511Z",
+  "libraryMeta": {
+    "uploadedBy": "JTSO",
+    "uploadedById": "jtso",
+    "savedLibraryPdf": "JSTO-Library/jtso-455-emds.pdf",
+    "savedAt": "2026-12-31T09:16:04.511Z"
+  }
+}
